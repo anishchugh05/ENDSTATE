@@ -8,11 +8,15 @@ import type { Difficulty, LeaderboardEntry } from "@/types/game";
 const BASE_URL = "/api"; // TODO: point to your backend
 
 export async function fetchPuzzle(dayKey: string, difficulty: Difficulty) {
-  const res = await fetch(
+  try {
+const res = await fetch(
     `${BASE_URL}/puzzle?dayKey=${dayKey}&difficulty=${difficulty}`
   );
   if (!res.ok) throw new Error("Failed to fetch puzzle");
-  return res.json();
+  return await res.json();
+  } catch (error) {
+    throw new Error(`Network error: ${error.message}`);
+  }
 }
 
 export async function startRun(difficulty: Difficulty) {
