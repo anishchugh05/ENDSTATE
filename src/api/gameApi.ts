@@ -11,7 +11,7 @@ export async function fetchPuzzle(dayKey: string, difficulty: Difficulty) {
   const res = await fetch(
     `${BASE_URL}/puzzle?dayKey=${dayKey}&difficulty=${difficulty}`
   );
-  if (!res.ok) throw new Error("Failed to fetch puzzle");
+  if (!res.ok) throw new Error(`Failed to fetch puzzle: ${res.status} ${res.statusText}`);
   return res.json();
 }
 
